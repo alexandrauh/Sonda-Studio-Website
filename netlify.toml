@@ -1,0 +1,8 @@
+# Temporary "coming soon" holding page for sondastudios.com.
+# This branch only serves the static files in /coming-soon. No build step.
+# The full Vue + Storyblok site is untouched on the `main` branch.
+# To bring the old site back: Netlify > Site configuration > Build & deploy >
+# Branches and deploy contexts > Production branch = main.
+[build]
+  command = "echo 'Serving the coming-soon holding page'"
+  publish = "coming-soon"
