@@ -98,3 +98,17 @@ To see live previews in Storyblok, ensure the development server is running and 
   - `VITE_STORYBLOK_TOKEN` (public Storyblok CDN token for published content)
   - `VITE_STORYBLOK_VERSION=published`
 - Do not set management/personal Storyblok tokens in Netlify for this frontend app
+
+## Client preview environment (rebuild)
+
+The new single-scroll site is built on the `rebuild` branch and deployed by a
+separate Netlify project (`sondastudios-preview`, production branch `rebuild`).
+It never touches the `sondastudios` project, whose production branch stays
+`holding` (the coming-soon page on sondastudios.com) until launch.
+
+- Every push to `rebuild` redeploys the preview URL.
+- The preview reads Storyblok **draft** content (`VITE_STORYBLOK_VERSION=draft`),
+  so the client sees saved changes before they are published.
+- `scripts/preview-noindex.mjs` adds `X-Robots-Tag: noindex` to every deploy
+  except the production deploy of the `sondastudios` project, so the preview
+  stays out of search engines and nothing needs undoing at launch.
