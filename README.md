@@ -106,11 +106,11 @@ The homepage reads a story with the slug `one-pager`. Until it exists the page s
 | Field | Type | Notes |
 | --- | --- | --- |
 | `hero_headline`, `hero_caption` | text | |
-| `showreel` | asset (video) | defaults to the current hero video |
+| `showreel` | asset (video) | plays muted on hover; defaults to the current hero video |
 | `intro_label`, `intro_headline` | text | |
 | `intro_text` | textarea | blank line between paragraphs |
 | `work_label` | text | |
-| `projects` | blocks: `client`, `title`, `scope` (text), `image` (asset), `video` (asset) or `video_url` (text) | |
+| `projects` | blocks: `client`, `title`, `scope` (text), `image` (asset), `video` (asset) or `video_url` (text) | video plays muted on hover; `image` is its thumbnail |
 | `approach_headline` | text | |
 | `lead_label`, `lead_title`, `lead_items` | text, text, textarea (one item per line) | left column |
 | `support_label`, `support_title`, `support_items` | same | right column |
