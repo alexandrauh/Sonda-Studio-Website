@@ -8,7 +8,6 @@ A premium portfolio website for Sonda Studio, a full-service media agency specia
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Build Tool**: [Vite](https://vitejs.dev/)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **State Management**: [Pinia](https://pinia.vuejs.org/)
 - **Routing**: [Vue Router 4](https://router.vuejs.org/)
 - **Headless CMS**: [Storyblok](https://www.storyblok.com/)
 
@@ -69,11 +68,9 @@ npm run typecheck
 
 ## Project Structure
 
-- `src/views/`: Individual page components (About, Services, Portfolio, etc.).
-- `src/components/`: Reusable UI components.
-- `src/router/`: Routing configuration.
-- `src/stores/`: Pinia state management modules.
-- `src/style.css`: Global styles and Tailwind CSS v4 initialization.
+- `src/site/`: the single-scroll homepage (content, components, styles, client and pre-render entries).
+- `src/archive/`: the previous multi-page site, served under `/archive/`.
+- `scripts/`: build helpers (pre-render, archive snapshot, preview noindex).
 
 ## Development Standards
 
@@ -89,11 +86,47 @@ We use Storyblok for content management. Clients can manage:
 
 To see live previews in Storyblok, ensure the development server is running and configured as the preview URL in your Storyblok space settings.
 
+## Site structure (rebuild, Dec 2026)
+
+- `/` is the single-scroll homepage (`src/site/`). `npm run build` renders it to finished HTML at build time (`scripts/prerender.mjs`), so it loads fast and is fully readable without JavaScript. Old URLs (`/services`, `/work`, `/contact`, ...) redirect to the matching section (`public/_redirects`).
+- `/archive/` keeps the previous site (`src/archive/`) at unlinked URLs: `/archive/`, `/archive/services`, `/archive/work`, `/archive/contact`. It is not in the navigation and is sent with `noindex` (`public/_headers`).
+
+### Freezing the old texts
+
+Archive pages read `src/archive/snapshot.json` first and only fall back to the live Storyblok story when a page has no saved copy. To freeze the old content before any Storyblok story is changed for the new site, run once (uses `VITE_STORYBLOK_TOKEN` from `.env`) and commit the file:
+
+```bash
+npm run archive:snapshot
+```
+
+### Editing the homepage in Storyblok
+
+The homepage reads a story with the slug `one-pager`. Until it exists the page shows the default copy in `src/site/content.ts`. Every field is optional; an empty field keeps the default.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `hero_headline`, `hero_caption` | text | |
+| `showreel` | asset (video) | plays muted on hover; defaults to the current hero video |
+| `intro_label`, `intro_headline` | text | |
+| `intro_text` | textarea | blank line between paragraphs |
+| `work_label` | text | |
+| `projects` | blocks: `client`, `title`, `scope` (text), `image` (asset), `video` (asset) or `video_url` (text) | video plays muted on hover; `image` is its thumbnail |
+| `approach_headline` | text | |
+| `lead_label`, `lead_title`, `lead_items` | text, text, textarea (one item per line) | left column |
+| `support_label`, `support_title`, `support_items` | same | right column |
+| `clients_label` | text | |
+| `clients` | blocks: `name` | or `client_names` textarea, one per line |
+| `contact_headline`, `contact_text`, `contact_thanks`, `email` | text | |
+| `footer_tagline` | text | |
+| `instagram_url`, `tiktok_url`, `facebook_url` | text | |
+
+The content is baked in at build time, so publishing in Storyblok needs a new deploy (a Netlify build hook on Storyblok's publish webhook does this automatically). Inside the Storyblok editor (`?_storyblok` in the URL) the page loads the latest draft directly.
+
 ## Deployment (Netlify)
 
 - Build command: `npm run build`
 - Publish directory: `dist`
-- SPA redirect fallback is configured in `public/_redirects`
+- Redirects (archive fallback, old URLs) are in `public/_redirects`
 - Set these environment variables in Netlify:
   - `VITE_STORYBLOK_TOKEN` (public Storyblok CDN token for published content)
   - `VITE_STORYBLOK_VERSION=published`
