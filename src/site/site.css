@@ -24,6 +24,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .hero{position:relative;isolation:isolate;height:760px;max-height:calc(100svh - 84px);min-height:520px;background:var(--deep);overflow:hidden;display:flex;align-items:center;justify-content:center}
 .hover-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:-1}
 .hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(30,18,21,.75),rgba(30,18,21,0) 55%);pointer-events:none}
+.play-cue{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;color:var(--ink);pointer-events:none;transition:opacity .4s ease}
+.hero .play-cue{margin-bottom:120px}
+.is-playing>.play-cue{opacity:0}
+.ring{width:96px;height:96px;border-radius:50%;border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;background:rgba(30,18,21,.25)}
+.play-cue .txt{font-size:12px;letter-spacing:.28em;text-transform:uppercase}
+.playdot{width:56px;height:56px;border-radius:50%;border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;transition:transform .3s ease}
+.tile:hover .playdot{transform:scale(1.08)}
 .hero-foot{position:absolute;left:0;right:0;bottom:56px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .hero-line{margin:0;font-weight:300;font-size:64px;line-height:1.02;max-width:760px;text-wrap:balance}
 .hero-foot p{margin:0;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}

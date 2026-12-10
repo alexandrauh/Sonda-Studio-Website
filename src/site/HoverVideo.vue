@@ -10,6 +10,11 @@ const video = ref<HTMLVideoElement | null>(null)
 let observer: IntersectionObserver | null = null
 let target: HTMLElement | null = null
 
+// The parent gets `is-playing` while the video runs, so the play cue can fade out.
+const setPlaying = (on: boolean) => video.value?.parentElement?.classList.toggle('is-playing', on)
+const onPlay = () => setPlaying(true)
+const onPause = () => setPlaying(false)
+
 const play = () => video.value?.play().catch(() => {})
 const pause = () => video.value?.pause()
 
@@ -46,5 +51,7 @@ onBeforeUnmount(() => {
         preload="metadata"
         disablepictureinpicture
         aria-hidden="true"
+        @play="onPlay"
+        @pause="onPause"
     ></video>
 </template>
