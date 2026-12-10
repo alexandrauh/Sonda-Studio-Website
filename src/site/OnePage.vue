@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import type { SiteContent } from './content'
 import ContactForm from './ContactForm.vue'
-import ShowreelDialog from './ShowreelDialog.vue'
+import HoverVideo from './HoverVideo.vue'
 import defaultShowreel from '../assets/videos/hero-video.mp4'
 
 const props = defineProps<{ content: SiteContent }>()
@@ -10,14 +10,6 @@ const props = defineProps<{ content: SiteContent }>()
 const year = new Date().getFullYear()
 const projectCount = computed(() => String(props.content.work.projects.length).padStart(2, '0'))
 const showreel = computed(() => props.content.hero.showreel || defaultShowreel)
-
-const dialog = ref<InstanceType<typeof ShowreelDialog> | null>(null)
-const playing = ref<{ src: string; title: string } | null>(null)
-
-function play(src: string, title: string) {
-    playing.value = { src, title }
-    dialog.value?.open()
-}
 </script>
 
 <template>
@@ -42,12 +34,7 @@ function play(src: string, title: string) {
 
     <main>
         <section id="top" class="hero" aria-label="Showreel">
-            <button type="button" class="play" aria-label="Play showreel" @click="play(showreel, 'Showreel')">
-                <span class="ring">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" /></svg>
-                </span>
-                <span class="txt">Play showreel</span>
-            </button>
+            <HoverVideo :src="showreel" />
             <div class="wrap hero-foot">
                 <h1 class="hero-line serif">{{ content.hero.headline }}</h1>
                 <p>{{ content.hero.caption }}</p>
@@ -73,27 +60,17 @@ function play(src: string, title: string) {
                     <span>{{ projectCount }} projects</span>
                 </div>
                 <div class="work-grid">
-                    <component
-                        :is="p.video ? 'button' : 'div'"
-                        v-for="(p, i) in content.work.projects"
-                        :key="i"
-                        class="tile"
-                        :type="p.video ? 'button' : undefined"
-                        :aria-label="p.video ? `Play ${p.client} – ${p.title}` : undefined"
-                        @click="p.video && play(p.video, `${p.client} – ${p.title}`)"
-                    >
+                    <article v-for="(p, i) in content.work.projects" :key="i" class="tile">
                         <div class="frame">
-                            <img v-if="p.image" :src="p.image" alt="" loading="lazy" decoding="async" />
-                            <span class="playdot" aria-hidden="true">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 4.5v15l12.5-7.5z" /></svg>
-                            </span>
-                            <small v-if="!p.image">Film still / looping preview</small>
+                            <HoverVideo v-if="p.video" :src="p.video" :poster="p.image" />
+                            <img v-else-if="p.image" :src="p.image" alt="" loading="lazy" decoding="async" />
+                            <small v-else>Video coming soon</small>
                         </div>
                         <div class="meta">
-                            <span class="t serif">{{ p.client }} <i>|</i> {{ p.title }}</span>
+                            <h3 class="t serif">{{ p.client }} <i>|</i> {{ p.title }}</h3>
                             <span class="s">{{ p.scope }}</span>
                         </div>
-                    </component>
+                    </article>
                 </div>
             </div>
         </section>
@@ -152,6 +129,4 @@ function play(src: string, title: string) {
             </div>
         </div>
     </footer>
-
-    <ShowreelDialog ref="dialog" :src="playing?.src" :title="playing?.title" @closed="playing = null" />
 </template>
