@@ -1,0 +1,5 @@
+{
+  "saved_at": null,
+  "note": "Saved copy of the old site's Storyblok stories, keyed by slug. Written by `npm run archive:snapshot`. Archive pages read this before asking Storyblok.",
+  "stories": {}
+}

@@ -1,1 +1,11 @@
-/* /index.html 200
+# Old site, kept for reference at unlinked URLs (noindex, see _headers)
+/archive/*   /archive/index.html   200
+
+# Old page URLs point to the matching section of the single-scroll page
+/home        /             301
+/about       /             301
+/services    /#approach    301
+/work        /#work        301
+/portfolio   /#work        301
+/clients     /#work        301
+/contact     /#contact     301
