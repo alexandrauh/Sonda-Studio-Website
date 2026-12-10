@@ -83,6 +83,10 @@ button.tile{cursor:pointer}
 .contact label{display:flex;flex-direction:column;gap:4px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
 .field{width:100%;background:transparent;border:0;border-bottom:1px solid var(--bg);padding:12px 0;font:300 17px/1.4 Jost,sans-serif;color:var(--bg);outline:none;border-radius:0;resize:vertical}
 .field::placeholder{color:#4A3A3D}
+/* Keep browser autofill on the taupe ground instead of its own blue-grey fill */
+.contact{color-scheme:light}
+.field:-webkit-autofill,.field:-webkit-autofill:hover,.field:-webkit-autofill:focus{-webkit-text-fill-color:var(--bg);caret-color:var(--bg);-webkit-box-shadow:0 0 0 1000px var(--accent) inset;box-shadow:0 0 0 1000px var(--accent) inset;transition:background-color 9999s ease-out 0s}
+.field:autofill{background:transparent}
 .field:focus{border-bottom-width:2px;padding-bottom:11px}
 .hp{position:absolute;left:-9999px}
 .sent{margin:0;font-size:16px}
