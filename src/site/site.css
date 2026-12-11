@@ -68,11 +68,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .col h3{margin:0 0 24px;font-weight:400;font-size:32px}
 .col ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;font-size:18px;color:var(--soft)}
 
-/* clients */
-.clients-sec{padding:110px 0}
-.clients-sec .label{margin-bottom:40px}
-.clients{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
-.clients li{height:88px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+/* clients: a white strip, since most client logos come on white */
+.clients-sec{background:#fff;color:var(--bg);padding:96px 0 104px}
+.clients-sec .label{margin-bottom:56px;text-align:center;color:var(--bg)}
+.clients{margin:0 auto;padding:0;list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:52px 72px;max-width:1120px}
+.clients li{display:flex;align-items:center;justify-content:center}
+.clients img{display:block;max-width:100%;object-fit:contain}
+.clients span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6B5E62}
 
 /* contact */
 .contact{background:var(--accent);color:var(--bg);padding:130px 0}
@@ -110,7 +112,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   .wrap{padding-left:22px;padding-right:22px}
   .work-grid,.split,.form-grid{grid-template-columns:minmax(0,1fr)}
   .split{gap:40px}
-  .clients{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .clients-sec{padding:72px 0 80px}
+  .clients{gap:36px 40px}
+  .clients img{zoom:.8}
   .nav-links{gap:20px}
   .hide-sm{display:none!important}
   .hero{height:560px}
