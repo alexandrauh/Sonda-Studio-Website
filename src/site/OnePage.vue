@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { SiteContent } from './content'
+import type { Client, SiteContent } from './content'
 import ContactForm from './ContactForm.vue'
 import HoverVideo from './HoverVideo.vue'
 import defaultShowreel from '../assets/videos/hero-video.mp4'
@@ -9,6 +9,20 @@ const props = defineProps<{ content: SiteContent }>()
 
 const year = new Date().getFullYear()
 const projectCount = computed(() => String(props.content.work.projects.length).padStart(2, '0'))
+// Give every logo roughly the same visual area, so wide wordmarks and
+// square badges look equally big. Sizes are in CSS pixels.
+const LOGO_AREA = 7200
+function logoStyle(c: Client) {
+    if (!c.width || !c.height) return { height: '56px' }
+    const ratio = c.width / c.height
+    const area = LOGO_AREA * (c.solid ? 0.75 : 1) * (c.scale ?? 1) ** 2
+    let h = Math.sqrt(area / ratio)
+    h = Math.min(h, 84)
+    const w = Math.min(h * ratio, 210)
+    h = w / ratio
+    return { width: `${Math.round(w)}px`, height: `${Math.round(h)}px` }
+}
+
 const showreel = computed(() => props.content.hero.showreel || defaultShowreel)
 </script>
 
@@ -109,7 +123,19 @@ const showreel = computed(() => props.content.hero.showreel || defaultShowreel)
             <div class="wrap">
                 <h2 id="clients-h" class="label">{{ content.clients.label }}</h2>
                 <ul class="clients">
-                    <li v-for="(name, i) in content.clients.names" :key="i">{{ name }}</li>
+                    <li v-for="(c, i) in content.clients.list" :key="i">
+                        <img
+                            v-if="c.logo"
+                            :src="c.logo"
+                            :alt="c.name"
+                            :width="c.width"
+                            :height="c.height"
+                            :style="logoStyle(c)"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <span v-else>{{ c.name }}</span>
+                    </li>
                 </ul>
             </div>
         </section>
