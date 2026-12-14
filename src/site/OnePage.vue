@@ -11,14 +11,14 @@ const year = new Date().getFullYear()
 const projectCount = computed(() => String(props.content.work.projects.length).padStart(2, '0'))
 // Give every logo roughly the same visual area, so wide wordmarks and
 // square badges look equally big. Sizes are in CSS pixels.
-const LOGO_AREA = 7200
+const LOGO_AREA = 4000
 function logoStyle(c: Client) {
     if (!c.width || !c.height) return { height: '56px' }
     const ratio = c.width / c.height
     const area = LOGO_AREA * (c.solid ? 0.75 : 1) * (c.scale ?? 1) ** 2
     let h = Math.sqrt(area / ratio)
-    h = Math.min(h, 84)
-    const w = Math.min(h * ratio, 210)
+    h = Math.min(h, 60)
+    const w = Math.min(h * ratio, 160)
     h = w / ratio
     return { width: `${Math.round(w)}px`, height: `${Math.round(h)}px` }
 }
@@ -119,15 +119,25 @@ const showreel = computed(() => props.content.hero.showreel || defaultShowreel)
             </div>
         </section>
 
+        <section id="contact" class="contact" aria-labelledby="contact-h">
+            <div class="wrap split">
+                <div class="contact-l">
+                    <h2 id="contact-h" class="serif">{{ content.contact.headline }}</h2>
+                    <p>{{ content.contact.text }}</p>
+                    <a class="mail" :href="`mailto:${content.contact.email}`">{{ content.contact.email }}</a>
+                </div>
+                <ContactForm :thanks="content.contact.thanks" :email="content.contact.email" />
+            </div>
+        </section>
         <section class="clients-sec" aria-labelledby="clients-h">
-            <div class="wrap">
-                <h2 id="clients-h" class="label">{{ content.clients.label }}</h2>
-                <ul class="clients">
+            <h2 id="clients-h" class="label">{{ content.clients.label }}</h2>
+            <div class="marquee" :style="{ '--marquee-duration': `${content.clients.list.length * 3}s` }">
+                <ul v-for="copy in 2" :key="copy" class="clients" :aria-hidden="copy === 2 ? 'true' : undefined">
                     <li v-for="(c, i) in content.clients.list" :key="i">
                         <img
                             v-if="c.logo"
                             :src="c.logo"
-                            :alt="c.name"
+                            :alt="copy === 1 ? c.name : ''"
                             :width="c.width"
                             :height="c.height"
                             :style="logoStyle(c)"
@@ -137,17 +147,6 @@ const showreel = computed(() => props.content.hero.showreel || defaultShowreel)
                         <span v-else>{{ c.name }}</span>
                     </li>
                 </ul>
-            </div>
-        </section>
-
-        <section id="contact" class="contact" aria-labelledby="contact-h">
-            <div class="wrap split">
-                <div class="contact-l">
-                    <h2 id="contact-h" class="serif">{{ content.contact.headline }}</h2>
-                    <p>{{ content.contact.text }}</p>
-                    <a class="mail" :href="`mailto:${content.contact.email}`">{{ content.contact.email }}</a>
-                </div>
-                <ContactForm :thanks="content.contact.thanks" :email="content.contact.email" />
             </div>
         </section>
     </main>

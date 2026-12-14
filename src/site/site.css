@@ -68,13 +68,17 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .col h3{margin:0 0 24px;font-weight:400;font-size:32px}
 .col ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;font-size:18px;color:var(--soft)}
 
-/* clients: a white strip, since most client logos come on white */
-.clients-sec{background:#fff;color:var(--bg);padding:96px 0 104px}
-.clients-sec .label{margin-bottom:56px;text-align:center;color:var(--bg)}
-.clients{margin:0 auto;padding:0;list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:52px 72px;max-width:1120px}
-.clients li{display:flex;align-items:center;justify-content:center}
-.clients img{display:block;max-width:100%;object-fit:contain}
-.clients span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6B5E62}
+/* clients: one row of logos on white, drifting sideways (under the contact section) */
+.clients-sec{background:#fff;color:var(--bg);padding:56px 0 60px;overflow:hidden}
+.clients-sec .label{margin-bottom:36px;text-align:center;color:var(--bg)}
+.marquee{display:flex;width:100%;-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent)}
+.marquee .clients{flex:none;margin:0;padding:0 28px;list-style:none;display:flex;align-items:center;gap:56px;animation:marquee var(--marquee-duration,60s) linear infinite}
+.marquee:hover .clients{animation-play-state:paused}
+.clients li{flex:none;display:flex;align-items:center;justify-content:center}
+.clients img{display:block;max-width:none;object-fit:contain}
+.clients span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6B5E62;white-space:nowrap}
+@keyframes marquee{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.marquee .clients{animation:none}}
 
 /* contact */
 .contact{background:var(--accent);color:var(--bg);padding:130px 0}
@@ -112,9 +116,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   .wrap{padding-left:22px;padding-right:22px}
   .work-grid,.split,.form-grid{grid-template-columns:minmax(0,1fr)}
   .split{gap:40px}
-  .clients-sec{padding:72px 0 80px}
-  .clients{gap:36px 40px}
-  .clients img{zoom:.8}
+  .clients-sec{padding:44px 0 48px}
+  .marquee .clients{gap:40px;padding:0 20px}
+  .clients img{zoom:.85}
   .nav-links{gap:20px}
   .hide-sm{display:none!important}
   .hero{height:560px}
