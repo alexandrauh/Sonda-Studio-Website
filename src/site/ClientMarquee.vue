@@ -8,7 +8,7 @@ defineProps<{ clients: Client[] }>()
 
 const SPEED = 40 // px per second
 const EASE = 2.5 // how quickly the speed follows its target; lower is softer
-const LOGO_AREA = 4000
+const LOGO_AREA = 3000
 
 // Give every logo roughly the same visual area, so wide wordmarks and
 // square badges look equally big. Sizes are in CSS pixels.
@@ -16,8 +16,8 @@ function logoStyle(c: Client) {
     if (!c.width || !c.height) return { height: '40px' }
     const ratio = c.width / c.height
     const area = LOGO_AREA * (c.solid ? 0.75 : 1) * (c.scale ?? 1) ** 2
-    let h = Math.min(Math.sqrt(area / ratio), 60)
-    const w = Math.min(h * ratio, 160)
+    let h = Math.min(Math.sqrt(area / ratio), 50)
+    const w = Math.min(h * ratio, 140)
     h = w / ratio
     return { width: `${Math.round(w)}px`, height: `${Math.round(h)}px` }
 }
