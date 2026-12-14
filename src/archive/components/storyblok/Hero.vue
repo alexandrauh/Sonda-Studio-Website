@@ -2,7 +2,7 @@
 import type { HeroBlok } from '../../types/storyblok'
 import { computed, ref, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
-import heroVideo from '../../assets/videos/hero-video.mp4'
+import heroVideo from '../../../assets/videos/hero-video.mp4'
 
 const props = defineProps<{
   blok: HeroBlok

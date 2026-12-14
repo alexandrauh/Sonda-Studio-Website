@@ -1,3 +1,10 @@
+# Builds for both Netlify projects:
+#   - "sondastudios"          (production, sondastudios.com; production branch is `holding` until launch)
+#   - the client preview project (production branch `rebuild`)
+# The preview project sets its own env vars (Storyblok token, VITE_STORYBLOK_VERSION=draft).
 [build]
-  command = "npm run build"
+  command = "npm run build && node scripts/preview-noindex.mjs"
   publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"

@@ -1,5 +1,4 @@
 import { createApp } from 'vue'
-import { createPinia } from 'pinia'
 import { StoryblokVue, apiPlugin } from '@storyblok/vue'
 import App from './App.vue'
 import router from './router'
@@ -20,7 +19,6 @@ import PortfolioItem from './components/storyblok/PortfolioItem.vue'
 
 const app = createApp(App)
 
-app.use(createPinia())
 app.use(router)
 
 // Storyblok components map
