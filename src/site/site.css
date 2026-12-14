@@ -68,11 +68,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .col h3{margin:0 0 24px;font-weight:400;font-size:32px}
 .col ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;font-size:18px;color:var(--soft)}
 
-/* clients */
-.clients-sec{padding:110px 0}
-.clients-sec .label{margin-bottom:40px}
-.clients{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
-.clients li{height:88px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+/* clients: one row of logos on white, drifting sideways (under the contact section) */
+.clients-sec{background:#fff;color:var(--bg);padding:56px 0 60px;overflow:hidden}
+.clients-sec .label{margin-bottom:36px;text-align:center;color:var(--bg)}
+.marquee{width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;width:max-content;will-change:transform}
+.marquee .clients{flex:none;margin:0;padding:0 28px;list-style:none;display:flex;align-items:center;gap:56px}
+.clients li{flex:none;display:flex;align-items:center;justify-content:center}
+.clients img{display:block;max-width:none;object-fit:contain}
+.clients span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6B5E62;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.marquee .clients:not(:first-child){display:none}}
 
 /* contact */
 .contact{background:var(--accent);color:var(--bg);padding:130px 0}
@@ -110,7 +115,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   .wrap{padding-left:22px;padding-right:22px}
   .work-grid,.split,.form-grid{grid-template-columns:minmax(0,1fr)}
   .split{gap:40px}
-  .clients{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .clients-sec{padding:44px 0 48px}
+  .marquee .clients{gap:40px;padding:0 20px}
+  .clients img{zoom:.85}
   .nav-links{gap:20px}
   .hide-sm{display:none!important}
   .hero{height:560px}

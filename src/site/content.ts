@@ -13,6 +13,19 @@ export interface Project {
     video?: string
 }
 
+export interface Client {
+    name: string
+    /** Logo image URL. Logos sit on a white strip, so white backgrounds are fine. */
+    logo?: string
+    /** Pixel size of the logo file, used to size every logo to the same visual weight. */
+    width?: number
+    height?: number
+    /** Logo is a solid block (e.g. white on black), so it reads heavier and is drawn a little smaller. */
+    solid?: boolean
+    /** Optical correction for a logo that still looks too light or too heavy (1 = no change). */
+    scale?: number
+}
+
 export interface ServiceColumn {
     label: string
     title: string
@@ -24,11 +37,33 @@ export interface SiteContent {
     intro: { label: string; headline: string; paragraphs: string[] }
     work: { label: string; projects: Project[] }
     approach: { headline: string; lead: ServiceColumn; support: ServiceColumn }
-    clients: { label: string; names: string[] }
+    clients: { label: string; list: Client[] }
     contact: { headline: string; text: string; email: string; thanks: string }
     footer: { tagline: string }
     social: { instagram: string; tiktok: string; facebook: string }
 }
+
+const defaultClients: Client[] = [
+        { name: 'Masta', logo: '/clients/masta.webp', width: 240, height: 240, solid: true },
+        { name: 'David Lloyd Clubs', logo: '/clients/david-lloyd-clubs.webp', width: 617, height: 240 },
+        { name: 'Pennsylvania Castle Estate', logo: '/clients/pennsylvania-castle-estate.webp', width: 489, height: 240, scale: 1.2 },
+        { name: 'Science in Sport', logo: '/clients/science-in-sport.webp', width: 383, height: 240 },
+        { name: 'Applied Horsemanship', logo: '/clients/applied-horsemanship.webp', width: 202, height: 240 },
+        { name: 'Holland Cooper', logo: '/clients/holland-cooper.webp', width: 720, height: 47 },
+        { name: 'Restorative Solutions', logo: '/clients/restorative-solutions.webp', width: 698, height: 194 },
+        { name: 'Annette Paterakis', logo: '/clients/annette-paterakis.webp', width: 720, height: 187 },
+        { name: 'Becky Downie', logo: '/clients/becky-downie.webp', width: 623, height: 240 },
+        { name: 'Angus Corrie-Deane', logo: '/clients/angus-corrie-deane.webp', width: 720, height: 152 },
+        { name: 'Duncan Equine Group', logo: '/clients/duncan-equine-group.webp', width: 231, height: 155 },
+        { name: 'Harry Hall', logo: '/clients/harry-hall.webp', width: 240, height: 240, solid: true },
+        { name: 'Horsemanship Hub', logo: '/clients/horsemanship-hub.webp', width: 720, height: 113 },
+        { name: 'Matt Hampson Foundation', logo: '/clients/matt-hampson-foundation.webp', width: 720, height: 226 },
+        { name: 'Ben Atkinson Method', logo: '/clients/ben-atkinson-method.webp', width: 132, height: 240, solid: true },
+        { name: 'Albion Saddlemakers', logo: '/clients/albion-saddlemakers.webp', width: 284, height: 150 },
+        { name: 'British Grooms Association', logo: '/clients/british-grooms-association.webp', width: 213, height: 240 },
+        { name: 'Saffron Cresswell', logo: '/clients/saffron-cresswell.webp', width: 720, height: 204 },
+        { name: 'Magna Horses', logo: '/clients/magna-horses.webp', width: 330, height: 240 }
+]
 
 const placeholderProjects: Project[] = [
     { client: 'Client', title: 'Campaign', scope: 'Direction · Film' },
@@ -76,7 +111,7 @@ export const defaultContent: SiteContent = {
             ]
         }
     },
-    clients: { label: 'Trusted by', names: Array(6).fill('Client') },
+    clients: { label: 'Trusted by', list: defaultClients },
     contact: {
         headline: 'Get in touch.',
         text: 'Tell us about the campaign — where it is now and where you’d like it to go.',
@@ -133,9 +168,23 @@ export function fromStoryblok(c: Blok, d: SiteContent = defaultContent): SiteCon
               video: asset(p.video) ?? (text(p.video_url, '') || undefined)
           }))
         : d.work.projects
-    const clientNames: string[] = Array.isArray(c.clients) && c.clients.length
-        ? c.clients.map((x: Blok) => text(x.name, '')).filter(Boolean)
-        : lines(c.client_names, d.clients.names)
+    const clientList: Client[] = Array.isArray(c.clients) && c.clients.length
+        ? c.clients
+              .map((x: Blok) => {
+                  const logo = asset(x.logo)
+                  // Storyblok asset URLs carry the image size: /f/<space>/<width>x<height>/...
+                  const size = logo?.match(/\/(\d+)x(\d+)\//)
+                  return {
+                      name: text(x.name, ''),
+                      logo,
+                      width: size ? Number(size[1]) : undefined,
+                      height: size ? Number(size[2]) : undefined,
+                      solid: x.solid === true,
+                      scale: Number(x.scale) > 0 ? Number(x.scale) : undefined
+                  }
+              })
+              .filter((x: Client) => x.name || x.logo)
+        : d.clients.list
 
     return {
         hero: {
@@ -154,7 +203,7 @@ export function fromStoryblok(c: Blok, d: SiteContent = defaultContent): SiteCon
             lead: column(c, 'lead', d.approach.lead),
             support: column(c, 'support', d.approach.support)
         },
-        clients: { label: text(c.clients_label, d.clients.label), names: clientNames },
+        clients: { label: text(c.clients_label, d.clients.label), list: clientList },
         contact: {
             headline: text(c.contact_headline, d.contact.headline),
             text: text(c.contact_text, d.contact.text),

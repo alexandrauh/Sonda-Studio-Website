@@ -115,7 +115,7 @@ The homepage reads a story with the slug `one-pager`. Until it exists the page s
 | `lead_label`, `lead_title`, `lead_items` | text, text, textarea (one item per line) | left column |
 | `support_label`, `support_title`, `support_items` | same | right column |
 | `clients_label` | text | |
-| `clients` | blocks: `name` | or `client_names` textarea, one per line |
+| `clients` | blocks: `name` (text), `logo` (asset), `solid` (boolean, for logos on a dark block), `scale` (number, optional size correction) | logos are sized automatically to look equally big on the white strip; a client without a logo shows its name |
 | `contact_headline`, `contact_text`, `contact_thanks`, `email` | text | |
 | `footer_tagline` | text | |
 | `instagram_url`, `tiktok_url`, `facebook_url` | text | |

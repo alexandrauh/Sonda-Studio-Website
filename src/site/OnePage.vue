@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import type { SiteContent } from './content'
 import ContactForm from './ContactForm.vue'
 import HoverVideo from './HoverVideo.vue'
+import ClientMarquee from './ClientMarquee.vue'
 import defaultShowreel from '../assets/videos/hero-video.mp4'
 
 const props = defineProps<{ content: SiteContent }>()
@@ -105,15 +106,6 @@ const showreel = computed(() => props.content.hero.showreel || defaultShowreel)
             </div>
         </section>
 
-        <section class="clients-sec" aria-labelledby="clients-h">
-            <div class="wrap">
-                <h2 id="clients-h" class="label">{{ content.clients.label }}</h2>
-                <ul class="clients">
-                    <li v-for="(name, i) in content.clients.names" :key="i">{{ name }}</li>
-                </ul>
-            </div>
-        </section>
-
         <section id="contact" class="contact" aria-labelledby="contact-h">
             <div class="wrap split">
                 <div class="contact-l">
@@ -123,6 +115,10 @@ const showreel = computed(() => props.content.hero.showreel || defaultShowreel)
                 </div>
                 <ContactForm :thanks="content.contact.thanks" :email="content.contact.email" />
             </div>
+        </section>
+        <section class="clients-sec" aria-labelledby="clients-h">
+            <h2 id="clients-h" class="label">{{ content.clients.label }}</h2>
+            <ClientMarquee :clients="content.clients.list" />
         </section>
     </main>
 
